@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Punto Smart OS | App home</title>
+  <meta name="description" content="Punto Smart OS app home. A portable cloud interface for your daily web.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <style>
+:root{
+  --bg:#050b14;--bg2:#071426;--panel:#0d1c33;--panel2:#122844;--line:#24415f;
+  --text:#eef6ff;--muted:#9fb1c8;--soft:#d7e6fa;--accent:#64cdf7;--accent2:#7b7cff;--green:#46f0ac;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:
+radial-gradient(circle at 6% -6%,rgba(100,205,247,.22),transparent 28%),
+radial-gradient(circle at 94% 0%,rgba(123,124,255,.20),transparent 30%),
+linear-gradient(180deg,#06111f 0%,#050912 100%);color:var(--text);line-height:1.45}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,calc(100% - 32px));margin:0 auto}
+.top{position:sticky;top:10px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:14px;margin:10px auto 0;padding:12px 14px;border:1px solid rgba(100,205,247,.24);background:rgba(7,17,32,.82);backdrop-filter:blur(14px);border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.26)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;box-shadow:0 0 26px rgba(100,205,247,.34)}
+.logo:after{content:"";width:21px;height:21px;border-radius:7px;border:2px solid rgba(255,255,255,.72)}
+.brand-text{font-weight:900;letter-spacing:.15em;font-size:13px;line-height:1.05}
+.brand-text span{display:block;color:#cdd9ea;font-weight:550;letter-spacing:.28em}
+.nav{display:flex;align-items:center;gap:9px;font-size:13px;color:#c6d5e9}
+.nav a{padding:8px 10px;border-radius:999px;border:1px solid transparent}
+.nav a:hover{border-color:#2b5274;background:rgba(100,205,247,.08)}
+.hero{padding:70px 0 38px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid #2f6585;border-radius:999px;color:#8de0ff;font-size:12px;letter-spacing:.19em;font-weight:700;margin-bottom:14px;text-transform:uppercase}
+h1{margin:0;font-size:clamp(44px,6vw,74px);line-height:.91;letter-spacing:-.06em;font-weight:950}
+.lead{margin:18px 0 0;color:#dce8f7;font-size:clamp(18px,2.2vw,22px);font-weight:650;max-width:680px}
+.copy{margin:12px 0 0;color:var(--muted);font-size:16px;max-width:690px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 16px;border-radius:14px;font-weight:850;font-size:14px;border:1px solid #335777;background:rgba(15,33,57,.85)}
+.btn.primary{background:linear-gradient(135deg,#64cdf7,#7b7cff);color:#06111f;border:0}
+.screen{border:1px solid rgba(100,205,247,.25);border-radius:28px;padding:16px;background:linear-gradient(160deg,rgba(15,32,57,.92),rgba(7,13,28,.96));box-shadow:0 25px 80px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.05)}
+.screen-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.search{flex:1;border:1px solid #2b4f72;background:rgba(3,10,20,.65);border-radius:16px;padding:12px 14px;color:#d9edff;font-weight:700}
+.pill{font-size:11px;color:#06111f;background:var(--green);padding:8px 10px;border-radius:999px;font-weight:900;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.app{min-height:74px;border:1px solid #274563;background:rgba(12,24,42,.74);border-radius:17px;padding:10px;display:flex;flex-direction:column;justify-content:space-between}
+.icon{width:26px;height:26px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));opacity:.9}
+.app b{font-size:12px;color:#eef6ff}.app span{font-size:11px;color:#91a5bd}
+.band{margin-top:12px;border:1px solid #284b68;border-radius:18px;background:rgba(8,22,36,.72);padding:12px;color:#c7d7ea;font-size:13px}
+.section{padding:32px 0}.section h2{font-size:clamp(28px,3.5vw,42px);letter-spacing:-.04em;line-height:1;margin:0 0 10px}.section p{color:var(--muted);font-size:16px;max-width:820px;margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.card{border:1px solid var(--line);border-radius:22px;background:rgba(11,24,43,.78);padding:18px;min-height:150px}.card h3{margin:0 0 8px;font-size:18px}.card p{font-size:14px;color:#aebfd3}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.panel{border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,rgba(13,30,55,.9),rgba(8,16,30,.9));padding:20px}.panel h3{margin:0 0 8px;font-size:22px}.panel p{font-size:15px}.panel ul{margin:12px 0 0;padding-left:18px;color:#c5d6ea}.panel li{margin:6px 0}
+.footer{padding:34px 0;color:#7f93aa;font-size:13px;text-align:center}
+
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.version-card{border:1px solid var(--line);border-radius:24px;background:linear-gradient(160deg,rgba(13,30,55,.92),rgba(8,16,30,.94));padding:20px;min-height:260px}
+.version-card.plus{border-color:rgba(100,205,247,.48);box-shadow:0 0 0 1px rgba(100,205,247,.08),0 22px 60px rgba(0,0,0,.22)}
+.version-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.version-card h3{margin:0;font-size:28px;letter-spacing:-.04em}.version-tag{border:1px solid #2f6585;color:#8de0ff;border-radius:999px;padding:6px 10px;font-size:11px;font-weight:900;letter-spacing:.12em;white-space:nowrap}
+.version-card p{color:#c9d8eb;font-size:15px;margin:0 0 12px}.version-card ul{margin:0;padding:0;list-style:none}.version-card li{display:flex;gap:9px;align-items:flex-start;padding:8px 0;color:#dce8f7;border-bottom:1px solid rgba(48,75,113,.42);font-size:14px}.version-card li:last-child{border-bottom:0}.version-card li:before{content:"";width:7px;height:7px;margin-top:7px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent2));flex:0 0 auto}.note-line{margin-top:14px;color:#91a5bd;font-size:13px}
+
+@media(max-width:860px){.wrap{width:min(100% - 18px,1120px)}.top{top:6px;border-radius:17px}.nav{display:none}.hero{padding:38px 0 24px}.hero-grid,.split{grid-template-columns:1fr}h1{font-size:42px}.lead{font-size:17px}.grid{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:1fr}.compare{grid-template-columns:1fr}}
+@media(max-width:430px){.grid{grid-template-columns:repeat(2,1fr)}.screen{padding:12px;border-radius:22px}.ctas{display:block}.btn{width:100%;margin-bottom:8px}}
+</style>
+</head>
+<body>
+  <header class="top wrap">
+    <a class="brand" href="" aria-label="Punto Smart OS">
+      <div class="logo"></div>
+      <div class="brand-text"><span>PUNTO</span>SMART OS</div>
+    </a>
+    <nav class="nav">
+      <a href="">App home</a>
+      <a href="free/">Free</a>
+      <a href="plus/">Plus</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="kicker">App home</div>
+          <h1>A new way to use the web.</h1>
+          <p class="lead">Your links, tools, searches, AI and workflows — organized in one place, available from any browser.</p>
+          <p class="copy">Punto Smart OS is the app home: the main operating interface. Free and Plus are usage modes, not separate products.</p>
+          <div class="ctas">
+            <a class="btn primary" href="free/">Free version</a>
+            <a class="btn" href="plus/">Plus version</a>
+          </div>
+        </div>
+        <div class="screen">
+          <div class="screen-top"><div class="search">Search web, AI, tools, places...</div><div class="pill">APP HOME</div></div>
+          <div class="grid">
+            <div class="app"><div class="icon"></div><b>AI</b><span>Assistants</span></div>
+            <div class="app"><div class="icon"></div><b>Work</b><span>Tools</span></div>
+            <div class="app"><div class="icon"></div><b>Search</b><span>Intent</span></div>
+            <div class="app"><div class="icon"></div><b>Links</b><span>Daily</span></div>
+            <div class="app"><div class="icon"></div><b>Media</b><span>Video</span></div>
+            <div class="app"><div class="icon"></div><b>Docs</b><span>Cloud</span></div>
+            <div class="app"><div class="icon"></div><b>Business</b><span>Access</span></div>
+            <div class="app"><div class="icon"></div><b>Custom</b><span>Your way</span></div>
+          </div>
+          <div class="band">A visual web desktop designed to reduce algorithm dependence, app clutter and device friction.</div>
+        </div>
+      </div>
+    </section>
+    <section class="section wrap">
+      <h2>Cloud Operating Interface</h2>
+      <p>A browser-based layer to organize apps, links, searches, AI tools and workflows from your own logic.</p>
+      <div class="cards">
+        <article class="card"><h3>Portable</h3><p>Use it from phone, computer, tablet or TV Box.</p></article>
+        <article class="card"><h3>Personal</h3><p>Add, remove and organize access points around your real use.</p></article>
+        <article class="card"><h3>Less algorithmic noise</h3><p>Start from your tools and decisions, not from a feed.</p></article>
+      </div>
+    </section>
+    <section class="section wrap" id="versions">
+      <h2>Free and Plus, visible from the start.</h2>
+      <p>No need to open another page to understand the difference. The app home shows both usage modes clearly.</p>
+      <div class="compare">
+        <article class="version-card">
+          <div class="version-top"><h3>Free</h3><span class="version-tag">LOCAL</span></div>
+          <p>For users who want a simple browser-based interface to organize their daily web.</p>
+          <ul>
+            <li>Use Punto Smart OS as your start interface.</li>
+            <li>Organize links, apps, searches and AI tools.</li>
+            <li>Works from the browser without heavy installation.</li>
+            <li>Configuration stays local to the browser/device.</li>
+            <li>Ideal to test and use the basic experience.</li>
+          </ul>
+        </article>
+        <article class="version-card plus">
+          <div class="version-top"><h3>Plus</h3><span class="version-tag">CLOUD SYNC</span></div>
+          <p>For users who want their interface to follow them across devices.</p>
+          <ul>
+            <li>Sync your Punto Smart OS configuration.</li>
+            <li>Use your own cloud storage for persistence.</li>
+            <li>Keep the same shortcuts and categories.</li>
+            <li>Useful across phone, computer, tablet or TV Box.</li>
+            <li>Designed for continuity without owning your data.</li>
+          </ul>
+        </article>
+      </div>
+      <div class="note-line">Free and Plus are usage modes. Punto Smart OS is the app home.</div>
+    </section>
+  </main>
+  <footer class="footer wrap">Punto Smart OS · App home · Free · Plus</footer>
+
+</body>
+</html>
